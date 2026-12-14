@@ -1,0 +1,65 @@
+[package]
+name = "lucy"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "High-performance bidirectional packet-level proxy tunneling KCP over crafted raw TCP packets with AEAD encryption, priority multiplexing, and multi-stream bonding."
+license = "MIT"
+
+[dependencies]
+# Async runtime & utilities
+tokio = { version = "1.44", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec", "net"] }
+bytes = "1.10"
+parking_lot = "0.12"
+dashmap = "6.1"
+
+# CLI & Config
+clap = { version = "4.5", features = ["derive", "env"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml_ng = "0.10"
+humantime = "2.2"
+hex = "0.4"
+
+# Transport: KCP & Reed-Solomon FEC
+kcp = "0.5"
+reed-solomon-erasure = "6.0"
+
+# Cryptography (AEAD, HKDF, PBKDF2, constant-time, zeroize)
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+pbkdf2 = { version = "0.12", features = ["hmac", "sha2"] }
+sha2 = "0.10"
+hmac = "0.12"
+crc32fast = "1.4"
+rand = "0.8"
+subtle = "2.6"
+zeroize = { version = "1.8", features = ["derive"] }
+
+# Networking & OS interfaces
+libc = "0.2"
+socket2 = { version = "0.5", features = ["all"] }
+
+# Errors & Logging
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+tempfile = "3.19"
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = 0
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

@@ -1,0 +1,42 @@
+# lucy Client Configuration — Normal Profile
+#
+# Balanced everyday browsing with authenticated encryption (AES-256-GCM) and low CPU usage.
+
+role: "client"
+
+log:
+  level: "info"                     # none, debug, info, warn, error, fatal
+
+socks5:
+  - listen: "127.0.0.1:1080"        # Local SOCKS5 proxy (TCP CONNECT + UDP ASSOCIATE)
+    # username: ""                  # Optional SOCKS5 auth
+    # password: ""
+    # rate_limit:
+    #   enabled: true
+    #   max_fails: 5
+    #   block_for: "5m"
+
+# forward:
+#   - listen: "127.0.0.1:8080"
+#     target: "127.0.0.1:80"
+#     protocol: "tcp"
+
+network:
+  interface: "eth0"                 # CHANGE ME: your network interface
+  ipv4:
+    addr: "192.168.1.100:0"         # CHANGE ME: local IPv4 (port 0 = unique ephemeral port)
+    router_mac: "aa:bb:cc:dd:ee:ff" # CHANGE ME: gateway MAC address
+
+server:
+  addr: "10.0.0.100:9999"           # CHANGE ME: lucy server address
+
+transport:
+  protocol: "kcp"
+  conn: 1
+  kcp:
+    mode: "fast"
+    mtu: 1350
+    rcvwnd: 512
+    sndwnd: 512
+    block: "aes-256-gcm"            # Authenticated encryption (AEAD)
+    key: "change-me-use-lucy-secret"

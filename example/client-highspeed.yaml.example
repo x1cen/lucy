@@ -1,0 +1,44 @@
+# lucy Client Configuration — High-Speed Profile
+#
+# Maximum throughput: 16 parallel connections, 4-stream adaptive bonding,
+# ChaCha20-Poly1305 AEAD (or set block: "none" on trusted LAN benchmarks).
+
+role: "client"
+
+log:
+  level: "info"
+
+socks5:
+  - listen: "127.0.0.1:1080"
+    streams: 4                      # 4-stream bonding with automatic failover
+
+network:
+  interface: "eth0"                 # CHANGE ME
+  ipv4:
+    addr: "192.168.1.100:0"         # CHANGE ME
+    router_mac: "aa:bb:cc:dd:ee:ff" # CHANGE ME
+  pcap:
+    sockbuf: 16777216               # 16 MiB socket buffer
+
+server:
+  addr: "10.0.0.100:9999"           # CHANGE ME
+
+transport:
+  protocol: "kcp"
+  conn: 16
+  tcpbuf: 262144                    # 256 KiB copy buffer
+  kcp:
+    mode: "manual"
+    nodelay: 1
+    interval: 10
+    resend: 2
+    nocongestion: 1
+    wdelay: false
+    acknodelay: true
+    mtu: 1400
+    rcvwnd: 8192
+    sndwnd: 8192
+    block: "chacha20-poly1305"
+    key: "change-me-use-lucy-secret"
+    smuxbuf: 33554432
+    streambuf: 16777216

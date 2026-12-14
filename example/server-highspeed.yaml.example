@@ -1,0 +1,41 @@
+# lucy Server Configuration — High-Speed Profile
+
+role: "server"
+
+log:
+  level: "info"
+
+listen:
+  addr: ":9999"
+
+network:
+  interface: "eth0"                 # CHANGE ME
+  ipv4:
+    addr: "10.0.0.100:9999"         # CHANGE ME
+    router_mac: "aa:bb:cc:dd:ee:ff" # CHANGE ME
+  pcap:
+    sockbuf: 16777216
+
+transport:
+  protocol: "kcp"
+  tcpbuf: 262144
+  kcp:
+    mode: "manual"
+    nodelay: 1
+    interval: 10
+    resend: 2
+    nocongestion: 1
+    wdelay: false
+    acknodelay: true
+    mtu: 1400
+    rcvwnd: 8192
+    sndwnd: 8192
+    block: "chacha20-poly1305"
+    key: "change-me-use-lucy-secret"
+    smuxbuf: 33554432
+    streambuf: 16777216
+
+# Firewall:
+#   sudo iptables -t raw -A PREROUTING -p tcp --dport 9999 -j NOTRACK
+#   sudo iptables -t raw -A OUTPUT -p tcp --sport 9999 -j NOTRACK
+#   sudo iptables -t mangle -A OUTPUT -p tcp --sport 9999 --tcp-flags RST RST -j DROP

@@ -1,0 +1,32 @@
+# lucy Server Configuration — Normal Profile
+#
+# Matches the normal client profile.
+
+role: "server"
+
+log:
+  level: "info"
+
+listen:
+  addr: ":9999"                     # Listen port (must match network ipv4/ipv6 port)
+
+network:
+  interface: "eth0"                 # CHANGE ME: your network interface
+  ipv4:
+    addr: "10.0.0.100:9999"         # CHANGE ME: server IPv4 and port
+    router_mac: "aa:bb:cc:dd:ee:ff" # CHANGE ME: gateway MAC address
+
+transport:
+  protocol: "kcp"
+  kcp:
+    mode: "fast"
+    mtu: 1350
+    rcvwnd: 2048
+    sndwnd: 2048
+    block: "aes-256-gcm"
+    key: "change-me-use-lucy-secret"
+
+# Firewall rules (required on Linux to prevent kernel TCP RST interference):
+#   sudo iptables -t raw -A PREROUTING -p tcp --dport 9999 -j NOTRACK
+#   sudo iptables -t raw -A OUTPUT -p tcp --sport 9999 -j NOTRACK
+#   sudo iptables -t mangle -A OUTPUT -p tcp --sport 9999 --tcp-flags RST RST -j DROP
